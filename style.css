@@ -66,3 +66,9 @@ body {
     background-color: lightgreen;
     border-color: green;
 }
+
+.winner-message {
+    color: green;
+    font-size: 24px;
+    font-weight: bold;
+}

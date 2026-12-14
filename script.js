@@ -59,6 +59,7 @@ function checkWinner() {
 
     if (winner) {
         gameStatus.textContent = `Player ${currentPlayer} Wins!`;
+        gameStatus.classList.add("winner-message");
         gameActive = false;
         return;
     }
@@ -82,4 +83,5 @@ function restartGame() {
     });
 
     gameStatus.textContent = "Player X's turn";
+    gameStatus.classList.remove("winner-message");
 }
