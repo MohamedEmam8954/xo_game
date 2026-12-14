@@ -8,6 +8,14 @@ let gameActive = true;
 
 let gameBoard = ["", "", "", "", "", "", "", "", ""];
 
+const xScoreDisplay = document.querySelector("#x-score");
+const oScoreDisplay = document.querySelector("#o-score");
+const drawScoreDisplay = document.querySelector("#draw-score");
+
+let xScore = 0;
+let oScore = 0;
+let drawScore = 0;
+
 const winningCombinations = [
     [0, 1, 2],
     [3, 4, 5],
@@ -60,6 +68,15 @@ function checkWinner() {
     if (winner) {
         gameStatus.textContent = `Player ${currentPlayer} Wins!`;
         gameStatus.classList.add("winner-message");
+
+        if (currentPlayer === "X") {
+            xScore++;
+            xScoreDisplay.textContent = xScore;
+        } else {
+            oScore++;
+            oScoreDisplay.textContent = oScore;
+        }
+
         gameActive = false;
         return;
     }
@@ -67,6 +84,10 @@ function checkWinner() {
     if (!gameBoard.includes("")) {
         gameStatus.textContent = "It's a Draw!";
         gameStatus.classList.add("draw-message");
+
+        drawScore++;
+        drawScoreDisplay.textContent = drawScore;
+
         gameActive = false;
     }
 }
