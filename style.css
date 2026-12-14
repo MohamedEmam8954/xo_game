@@ -27,3 +27,9 @@ body {
     border: 2px solid #333;
     border-radius: 8px;
 }
+
+.cell:hover {
+    background-color: #d1e7ff;
+    transform: scale(1.05);
+    transition: 0.2s;
+}
