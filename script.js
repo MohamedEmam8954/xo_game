@@ -48,6 +48,10 @@ function checkWinner() {
             gameBoard[a] === gameBoard[b] &&
             gameBoard[a] === gameBoard[c]
         ) {
+            cells[a].classList.add("winner");
+            cells[b].classList.add("winner");
+            cells[c].classList.add("winner");
+
             winner = true;
             break;
         }
@@ -74,6 +78,7 @@ function restartGame() {
 
     cells.forEach((cell) => {
         cell.textContent = "";
+        cell.classList.remove("winner");
     });
 
     gameStatus.textContent = "Player X's turn";
