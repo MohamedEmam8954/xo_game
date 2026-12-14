@@ -2,6 +2,7 @@
 const cells = document.querySelectorAll(".cell");
 const gameStatus = document.querySelector("#game-status");
 const restartButton = document.querySelector("#restart-btn");
+const resetScoresButton = document.querySelector("#reset-scores-btn");
 
 let currentPlayer = "X";
 let gameActive = true;
@@ -93,6 +94,7 @@ function checkWinner() {
 }
 
 restartButton.addEventListener("click", restartGame);
+resetScoresButton.addEventListener("click", resetScores);
 
 function restartGame() {
     currentPlayer = "X";
@@ -107,4 +109,14 @@ function restartGame() {
     gameStatus.textContent = "Player X's turn";
     gameStatus.classList.remove("winner-message");
     gameStatus.classList.remove("draw-message");
+}
+
+function resetScores() {
+    xScore = 0;
+    oScore = 0;
+    drawScore = 0;
+
+    xScoreDisplay.textContent = 0;
+    oScoreDisplay.textContent = 0;
+    drawScoreDisplay.textContent = 0;
 }
