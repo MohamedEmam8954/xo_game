@@ -33,3 +33,13 @@ body {
     transform: scale(1.05);
     transition: 0.2s;
 }
+
+#restart-btn {
+    padding: 10px 25px;
+    font-size: 18px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
