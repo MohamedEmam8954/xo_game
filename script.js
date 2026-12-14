@@ -66,6 +66,7 @@ function checkWinner() {
 
     if (!gameBoard.includes("")) {
         gameStatus.textContent = "It's a Draw!";
+        gameStatus.classList.add("draw-message");
         gameActive = false;
     }
 }
@@ -84,4 +85,5 @@ function restartGame() {
 
     gameStatus.textContent = "Player X's turn";
     gameStatus.classList.remove("winner-message");
+    gameStatus.classList.remove("draw-message");
 }

@@ -72,3 +72,9 @@ body {
     font-size: 24px;
     font-weight: bold;
 }
+
+.draw-message {
+    color: darkorange;
+    font-size: 24px;
+    font-weight: bold;
+}
