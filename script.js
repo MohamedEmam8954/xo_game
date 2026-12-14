@@ -1,15 +1,80 @@
-console.log("XO Game Started");
+
 const cells = document.querySelectorAll(".cell");
-console.log(cells);
-cells.forEach((cell) => {
+const gameStatus = document.querySelector("#game-status");
+const restartButton = document.querySelector("#restart-btn");
+
+let currentPlayer = "X";
+let gameActive = true;
+
+let gameBoard = ["", "", "", "", "", "", "", "", ""];
+
+const winningCombinations = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6]
+];
+
+cells.forEach((cell, index) => {
     cell.addEventListener("click", () => {
+        if (gameBoard[index] !== "" || !gameActive) {
+            return;
+        }
+
+        gameBoard[index] = currentPlayer;
         cell.textContent = currentPlayer;
 
-        if (currentPlayer === "X") {
-            currentPlayer = "O";
-        } else {
-            currentPlayer = "X";
+        checkWinner();
+
+        if (gameActive) {
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+            gameStatus.textContent = `Player ${currentPlayer}'s turn`;
         }
     });
 });
-let currentPlayer = "X";
+
+function checkWinner() {
+    let winner = false;
+
+    for (let combination of winningCombinations) {
+        const [a, b, c] = combination;
+
+        if (
+            gameBoard[a] !== "" &&
+            gameBoard[a] === gameBoard[b] &&
+            gameBoard[a] === gameBoard[c]
+        ) {
+            winner = true;
+            break;
+        }
+    }
+
+    if (winner) {
+        gameStatus.textContent = `Player ${currentPlayer} Wins!`;
+        gameActive = false;
+        return;
+    }
+
+    if (!gameBoard.includes("")) {
+        gameStatus.textContent = "It's a Draw!";
+        gameActive = false;
+    }
+}
+
+restartButton.addEventListener("click", restartGame);
+
+function restartGame() {
+    currentPlayer = "X";
+    gameActive = true;
+    gameBoard = ["", "", "", "", "", "", "", "", ""];
+
+    cells.forEach((cell) => {
+        cell.textContent = "";
+    });
+
+    gameStatus.textContent = "Player X's turn";
+}
