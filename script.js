@@ -48,6 +48,10 @@ function checkWinner() {
             gameBoard[a] === gameBoard[b] &&
             gameBoard[a] === gameBoard[c]
         ) {
+            cells[a].classList.add("winner");
+            cells[b].classList.add("winner");
+            cells[c].classList.add("winner");
+
             winner = true;
             break;
         }
@@ -55,12 +59,14 @@ function checkWinner() {
 
     if (winner) {
         gameStatus.textContent = `Player ${currentPlayer} Wins!`;
+        gameStatus.classList.add("winner-message");
         gameActive = false;
         return;
     }
 
     if (!gameBoard.includes("")) {
         gameStatus.textContent = "It's a Draw!";
+        gameStatus.classList.add("draw-message");
         gameActive = false;
     }
 }
@@ -74,7 +80,10 @@ function restartGame() {
 
     cells.forEach((cell) => {
         cell.textContent = "";
+        cell.classList.remove("winner");
     });
 
     gameStatus.textContent = "Player X's turn";
+    gameStatus.classList.remove("winner-message");
+    gameStatus.classList.remove("draw-message");
 }

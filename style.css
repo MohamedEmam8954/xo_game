@@ -61,3 +61,20 @@ body {
         font-size: 32px;
     }
 }
+
+.cell.winner {
+    background-color: lightgreen;
+    border-color: green;
+}
+
+.winner-message {
+    color: green;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.draw-message {
+    color: darkorange;
+    font-size: 24px;
+    font-weight: bold;
+}
